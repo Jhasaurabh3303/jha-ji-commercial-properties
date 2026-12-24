@@ -13,6 +13,7 @@ Designed to help local entrepreneurs explore the property, understand its NH-527
 ## Key features
 
 - Responsive desktop and mobile layout
+- A navy-and-gold architectural line-drawing intro with a 1.5-second curtain reveal; respects reduced-motion preferences and does not delay page rendering
 - Property facilities, business-space options and authentic About Us story
 - Original property photo gallery with an interactive image viewer
 - NH-527B location, embedded map and nearby destinations
