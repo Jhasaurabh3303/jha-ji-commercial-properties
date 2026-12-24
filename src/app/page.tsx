@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiArrowRight, FiArrowLeft, FiMapPin, FiPhone, FiMenu, FiX, FiCamera, FiCheck, FiMaximize2, FiZap, FiTruck, FiShoppingBag, FiMap, FiChevronDown } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp, FaPlaneDeparture } from "react-icons/fa";
 
 const PHONE = "tel:+919431636417";
 const WHATSAPP = "https://wa.me/919431636417";
-const ADDRESS = "Basauli Chowk, Rahika, Madhubani Road, Madhubani, Bihar";
+const ADDRESS = "Basauli Chowk, Rahika, NH-527B, Madhubani Road, Madhubani, Bihar";
 const DIRECTIONS = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS);
 const MAP = "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7151.841554765274!2d85.9825274421236!3d26.329064684218153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1784805030624!5m2!1sen!2sin";
 const images = [
@@ -20,9 +20,11 @@ const images = [
 const nav = [["Property", "#property"], ["Gallery", "#gallery"], ["Location", "#location"], ["Contact", "#contact"]];
 const benefits = [
   { icon: FiShoppingBag, title: "Commercial spaces", text: "Shops and rooms suitable for a range of local businesses." },
-  { icon: FiMap, title: "Main-road frontage", text: "Direct access from Madhubani Road, with visible storefronts." },
+  { icon: FiMap, title: "NH-527B frontage", text: "Visible storefronts on the Darbhanga–Jainagar national highway corridor." },
   { icon: FiTruck, title: "Parking space", text: "Paved frontage and parking for visitors and business owners." },
   { icon: FiZap, title: "Electricity", text: "Electricity facility available; confirm your business requirements with the owner." },
+  { icon: FiMapPin, title: "Regional market access", text: "A location serving the surrounding Rahika area, with access towards Madhubani and Darbhanga." },
+  { icon: FiShoppingBag, title: "Recognizable frontage", text: "Existing shopfronts and the nearby ATM landmark make the property easy to identify." },
 ];
 const businessTypes = ["Retail & kirana", "Medical shop", "Office", "Salon", "Café", "Showroom", "Gym", "Other"];
 function Brand({ light = false }: { light?: boolean }) {
@@ -103,9 +105,9 @@ export default function Home() {
       <main id="main">
         <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <span className="eyebrow"><span /> COMMERCIAL LEASING · MADHUBANI, BIHAR</span>
+            <span className="eyebrow"><span /> COMMERCIAL LEASING · NH-527B · BIHAR</span>
             <h1 id="hero-title">A place for<br className="desktop-break" /> your business<br className="desktop-break" /> <em>to grow.</em></h1>
-            <p className="hero-description">Commercial shops & rooms for rent at Basauli Chowk, Rahika. A road-facing location for retail, offices and everyday business.</p>
+            <p className="hero-description">Commercial shops & rooms for rent at Basauli Chowk, Rahika, on NH-527B. Prime highway frontage with access to the Darbhanga and Madhubani markets.</p>
             <div className="hero-buttons">
               <a className="button button-dark" href="#contact" onClick={() => enquiry("Site visit")}>Arrange a site visit <FiArrowUpRight /></a>
               <a className="button button-outline" href="#gallery">Explore property <FiArrowRight /></a>
@@ -121,7 +123,7 @@ export default function Home() {
         <div className="fact-bar">
           <div className="wrap facts">
             <div><strong>30+</strong><span>Commercial shops</span></div>
-            <div><strong>Main road</strong><span>Road-facing location</span></div>
+            <div><strong>NH-527B</strong><span>National highway frontage</span></div>
             <div><strong>Parking</strong><span>Visitor access</span></div>
             <div><strong>Rahika</strong><span>Madhubani, Bihar</span></div>
           </div>
@@ -156,12 +158,19 @@ export default function Home() {
         <section className="location-section" id="location" aria-labelledby="location-title">
           <div className="wrap location-grid">
             <div className="location-copy">
-              <div className="eyebrow"><span /> CONNECTED LOCATION</div><h2 id="location-title">On the <em>main road.</em></h2>
-              <p>Visit the property at Basauli Chowk, Rahika, on Madhubani Road.</p>
+              <div className="eyebrow"><span /> PRIME LOCATION · NH-527B</div><h2 id="location-title">Connected to <em>what matters.</em></h2>
+              <p>Located on the Darbhanga–Jainagar national highway at Basauli Chowk, Rahika. Easy to identify from the main road, with convenient access towards both Darbhanga and Madhubani.</p>
               <div className="address-box"><FiMapPin /><div><strong>Jha Ji Commercial Properties</strong><span>{ADDRESS}</span></div></div>
               <a className="button button-outline" href={DIRECTIONS} target="_blank" rel="noopener noreferrer">Get directions <FiArrowUpRight /></a>
             </div>
-            <div className="map-panel"><iframe src={MAP} title="Map showing Basauli Chowk and nearby Madhubani Road" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /><div className="map-label"><FiMapPin /> Basauli Chowk · Rahika</div></div>
+            <div className="map-panel"><iframe src={MAP} title="Map showing Basauli Chowk and nearby Madhubani Road" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /><div className="map-label"><FiMapPin /> Basauli Chowk · NH-527B</div></div>
+          </div>
+          <div className="wrap connectivity" aria-label="Nearby landmarks">
+            <div className="connectivity-heading"><span className="eyebrow"><span /> LOCATION ADVANTAGE</span><p>Key destinations within reach</p></div>
+            <div className="connectivity-grid">
+              {[{ icon: FaPlaneDeparture, place: "Darbhanga Airport", km: "15", note: "Airport connectivity" }, { icon: FiShoppingBag, place: "Darbhanga Market", km: "18", note: "Regional commercial centre" }, { icon: FiMapPin, place: "Madhubani", km: "10", note: "District market & services" }].map(({ icon: Icon, place, km, note }) => <article className="connectivity-card" key={place}><Icon aria-hidden="true" /><div><span className="connectivity-distance">~{km}<small> km</small></span><h3>{place}</h3><p>{note}</p></div></article>)}
+            </div>
+            <p className="connectivity-note">Approximate distances provided by the property owner; actual driving distances may vary by route. <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AS14_HphCp3.pdf?source=lsapps#page=3" target="_blank" rel="noopener noreferrer">NH-527B corridor information <FiArrowUpRight /></a></p>
           </div>
         </section>
         <section className="section contact-section" id="contact" aria-labelledby="contact-title">

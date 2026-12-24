@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Premium commercial shops and rooms available for rent at Basauli Chowk, Rahika, Madhubani Road, Bihar. Ideal for offices, showrooms, medical stores, salons, cafes and growing businesses.",
+    "Commercial shops and rooms for rent on NH-527B at Basauli Chowk, Rahika, Madhubani, Bihar, with access to Darbhanga Airport and regional markets. Ideal for retail and offices.",
 
   alternates: { canonical: "/" },
 
@@ -24,6 +24,8 @@ export const metadata: Metadata = {
     "Jha Ji Commercial Properties",
     "Commercial Rooms",
     "Shop Rental Bihar",
+    "NH-527B Commercial Property",
+    "Commercial Shops Near Darbhanga Airport",
   ],
 
   authors: [

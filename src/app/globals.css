@@ -84,7 +84,7 @@ p { line-height: 1.65; }
 .benefits-grid { display: grid; grid-template-columns: repeat(2,1fr); border: 1px solid var(--line); }
 .benefit { min-width: 0; padding: 28px 26px; }
 .benefit:nth-child(odd) { border-right: 1px solid var(--line); }
-.benefit:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+.benefit:nth-last-child(n+3) { border-bottom: 1px solid var(--line); }
 .benefit svg { font-size: 26px; color: #9c7d4a; margin-bottom: 12px; }
 .benefit h3 { font-size: 17px; font-weight: 700; margin-bottom: 7px; }
 .benefit p { font-size: 13px; line-height: 1.58; color: var(--muted); }
@@ -278,3 +278,20 @@ p { line-height: 1.65; }
   .dialog-image { height: 60dvh; }
 }
 @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *,*::before,*::after{transition:none!important;} }
+
+/* Location advantage — distances are approximate owner estimates. */
+.connectivity { margin-top: 39px; border-top: 1px solid #bec8bd; padding-top: 33px; }
+.connectivity-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.connectivity-heading > p { font-size: 13px; color: var(--muted); }
+.connectivity-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid #c4cec3; background: #f8f8f2; }
+.connectivity-card { display: flex; align-items: flex-start; gap: 17px; padding: 25px 24px 24px; min-width: 0; }
+.connectivity-card + .connectivity-card { border-left: 1px solid #c4cec3; }
+.connectivity-card > svg { flex: none; color: #907044; font-size: 26px; margin-top: 7px; }
+.connectivity-distance { display: block; font-family: var(--display); font-size: 50px; font-weight: 400; line-height: .98; color: var(--navy); letter-spacing: -.05em; }
+.connectivity-distance small { font: 600 15px var(--body); color: #8f754b; }
+.connectivity-card h3 { font-size: 16px; margin: 12px 0 5px; }
+.connectivity-card p { font-size: 12px; color: var(--muted); }
+.connectivity-note { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; color: #59665e; margin-top: 11px; }
+.connectivity-note a { text-decoration: underline; text-underline-offset: 3px; display: inline-flex; gap: 4px; align-items: center; }
+@media(max-width: 900px){ .connectivity-card { padding: 20px 14px; gap: 10px; } .connectivity-distance { font-size: 42px; } .connectivity-card h3 { font-size: 14px; } .connectivity-card > svg { font-size: 20px; } }
+@media(max-width: 680px){ .connectivity{margin-top: 28px;padding-top: 24px;} .connectivity-heading{align-items:flex-start;flex-direction:column;gap:6px;} .connectivity-grid{grid-template-columns:1fr;} .connectivity-card + .connectivity-card{border-left:0;border-top:1px solid #c4cec3;} .connectivity-card{padding:18px;gap:15px;} .connectivity-distance{font-size:39px;} .connectivity-card h3{margin:8px 0 2px;} }
