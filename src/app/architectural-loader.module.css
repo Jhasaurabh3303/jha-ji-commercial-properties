@@ -1,7 +1,7 @@
 .intro,.fallback {
-  --loader-gold:#c5a16d;
+  --loader-gold:#7a9b9f;
   position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;
-  color:#f6f3ec;background:radial-gradient(ellipse at 50% 46%,#203e4e 0,#142936 58%,#0e212e 100%);
+  color:#234550;background:radial-gradient(ellipse at 48% 41%,#ffffff 0,#e6f0ee 56%,#d7e5e5 100%);
 }
 .intro {
   position:fixed;inset:0;z-index:998;pointer-events:none;
@@ -10,15 +10,15 @@
 .fallback {min-height:100vh;min-height:100svh;}
 .intro::before,.fallback::before {
   content:"";position:absolute;inset:0;z-index:-1;
-  background-image:linear-gradient(#d0af7710 1px,transparent 1px),linear-gradient(90deg,#d0af7710 1px,transparent 1px);
+  background-image:linear-gradient(#93b0b522 1px,transparent 1px),linear-gradient(90deg,#93b0b522 1px,transparent 1px);
   background-size:52px 52px;mask-image:radial-gradient(ellipse,#000 0,transparent 77%);
 }
-.intro::after,.fallback::after {content:"";position:absolute;inset:28px;border:1px solid #c5a16d29;pointer-events:none;}
+.intro::after,.fallback::after {content:"";position:absolute;inset:28px;border:1px solid #93b0b544;pointer-events:none;}
 .art {
   position:relative;display:flex;flex-direction:column;align-items:center;
   justify-content:center;width:min(81vw,550px);transform:translateY(-14px);
 }
-.arch {display:block;width:100%;max-height:194px;overflow:visible;color:var(--loader-gold);filter:drop-shadow(0 0 8px #c5a16d22);}
+.arch {display:block;width:100%;max-height:194px;overflow:visible;color:var(--loader-gold);filter:drop-shadow(0 0 8px #7a9b9f20);}
 .arch path {
   vector-effect:non-scaling-stroke;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:1;stroke-dashoffset:1;animation:draw .72s cubic-bezier(.24,.65,.23,1) forwards;
@@ -30,11 +30,11 @@
 .arch text {fill:var(--loader-gold);font:8px Arial,sans-serif;letter-spacing:1.4px;opacity:0;animation:fade .36s .22s both;}
 .logoWrap {text-align:center;margin-top:3px;overflow:hidden;}
 .brand {
-  font:500 clamp(30px,5vw,55px)/1 Georgia,serif;letter-spacing:.18em;padding-left:.18em;color:#f8f3ea;
+  font:700 clamp(30px,5vw,55px)/1 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.1em;padding-left:.1em;color:#163b49;
   opacity:0;transform:translateY(17px);animation:logo .5s .29s cubic-bezier(.14,.75,.33,1) forwards;
 }
 .sub {
-  color:#f4e8cc;font-size:clamp(9px,1.3vw,12px);letter-spacing:.30em;font-weight:600;margin-top:10px;
+  color:#416c73;font-size:clamp(9px,1.3vw,12px);letter-spacing:.30em;font-weight:600;margin-top:10px;
   opacity:0;animation:fade .4s .5s both;
 }
 .goldline {

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowUpRight, FiArrowRight, FiArrowLeft, FiMapPin, FiPhone, FiMenu, FiX, FiCamera, FiCheck, FiMaximize2, FiZap, FiTruck, FiShoppingBag, FiMap, FiChevronDown, FiArrowDownRight } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowRight, FiArrowLeft, FiMapPin, FiPhone, FiMenu, FiX, FiCamera, FiCheck, FiMaximize2, FiZap, FiTruck, FiShoppingBag, FiMap, FiChevronDown, FiHome } from "react-icons/fi";
 import { FaWhatsapp, FaPlaneDeparture } from "react-icons/fa";
 
 const PHONE = "tel:+919431636417";
@@ -48,7 +48,6 @@ function Brand({ light = false }: { light?: boolean }) {
 }
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [activeView, setActiveView] = useState(0);
   const [activeDestination, setActiveDestination] = useState(0);
@@ -77,7 +76,6 @@ export default function Home() {
     setBusiness(selectedBusiness);
     setFormError("");
     setOpened(false);
-    setMenuOpen(false);
   };
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -104,74 +102,78 @@ export default function Home() {
     setOpened(true);
   };
   return (
-    <div className="site experience" id="home">
+    <div className="site experience ios" id="home">
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="header">
-        <div className="topline"><div className="wrap"><span><FiMapPin /> Basauli Chowk · Rahika, Madhubani</span><a href={PHONE}><FiPhone /> +91 94316 36417</a></div></div>
-        <div className="wrap navigation">
+      <header className="header glass-header">
+        <div className="glass-nav-shell">
           <Brand />
-          <nav aria-label="Primary navigation" className="desktop-nav">{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
-          <a className="button button-dark nav-cta" href="#contact" onClick={() => enquiry("Site visit")}>Arrange a visit <FiArrowUpRight /></a>
-          <button type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-nav" className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <FiX /> : <FiMenu />}</button>
+          <nav aria-label="Primary navigation" className="glass-desktop-nav">
+            {nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}
+          </nav>
+          <a className="glass-header-cta" href="#contact" onClick={()=>enquiry("Site visit")}><span>Book a visit</span><FiArrowUpRight /></a>
         </div>
-        {menuOpen && <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<FiArrowRight /></a>)}<a className="button button-dark" href="#contact" onClick={() => enquiry("Site visit")}>Arrange a visit <FiArrowUpRight /></a></nav>}
       </header>
-
       <main id="main">
-        <section className="experience-hero" aria-labelledby="hero-title">
-          <div className="experience-hero-photo"><Image src={images[0].src} alt={images[0].alt} fill priority sizes="100vw" /></div>
-          <div className="experience-hero-shade" />
-          <div className="wrap experience-hero-inner">
-            <div className="experience-hero-copy">
-              <span className="experience-kicker"><span /> MADHUBANI · BIHAR · NH-527B</span>
-              <h1 id="hero-title">A place for<br />your business<br /><em>to grow.</em></h1>
-              <p>Street-facing commercial shops and rooms in Basauli Chowk, Rahika. Discover an address for your next business.</p>
-              <div className="hero-buttons">
-                <a className="button experience-primary" href="#property">Explore the property <FiArrowDownRight /></a>
-                <a className="button experience-secondary" href="#contact" onClick={() => enquiry("Site visit")}>Arrange a visit <FiArrowUpRight /></a>
-              </div>
+        <section className="glass-home wrap" aria-labelledby="hero-title">
+          <div className="glass-home-copy">
+            <span className="glass-location"><FiMapPin /> Rahika, Madhubani <span /> NH-527B</span>
+            <h1 id="hero-title">Your business.<br />Your next <em>move.</em></h1>
+            <p>Discover commercial shops and rooms on Madhubani Road at Basauli Chowk. Real spaces, local ownership and direct rental enquiries.</p>
+            <div className="glass-actions">
+              <a className="glass-action-primary" href="#property">Explore property <FiArrowRight /></a>
+              <a className="glass-action-secondary" href="#contact" onClick={()=>enquiry("Site visit")}><FiArrowUpRight /> Plan a visit</a>
             </div>
-            <div className="experience-hero-bottom">
-              <span className="experience-image-credit"><FiCamera /> Original property photograph</span><a href="#property" className="experience-scroll"><span>SCROLL TO EXPLORE</span><FiArrowDownRight /></a>
+            <div className="glass-quickfacts">
+              <div><FiShoppingBag /><strong>30+</strong><small>Commercial shops</small></div>
+              <div><FiMap /><strong>NH-527B</strong><small>Highway frontage</small></div>
+              <div><FiTruck /><strong>Parking</strong><small>Paved frontage</small></div>
             </div>
           </div>
+          <figure className="glass-hero-photo">
+            <Image src={images[0].src} alt={images[0].alt} fill priority sizes="(max-width:760px) 100vw,65vw" />
+            <span className="glass-photo-tag"><FiCamera /> ACTUAL PROPERTY</span>
+            <a className="glass-photo-detail" href="#property">
+              <span className="glass-pin-icon"><FiMapPin /></span>
+              <span><small>Commercial property</small><strong>Basauli Chowk</strong><small>Madhubani Road · Rahika</small></span>
+              <span className="glass-card-arrow"><FiArrowUpRight /></span>
+            </a>
+            <figcaption className="glass-source-label">Original property photograph</figcaption>
+          </figure>
         </section>
-        <div className="experience-proof"><div className="wrap experience-proof-inner">
-          <span className="experience-proof-label">THE ADDRESS<br /><strong>Basauli Chowk</strong></span>
-          <span><strong>30+</strong><small>Commercial shops</small></span>
-          <span><strong>NH-527B</strong><small>Highway frontage</small></span>
-          <span><strong>Rahika</strong><small>Madhubani, Bihar</small></span>
-        </div></div>
-        <section className="experience-explorer section" id="property" aria-labelledby="property-title">
-          <div className="wrap">
-            <div className="experience-section-intro">
-              <div><span className="experience-kicker"><span /> 01 / DISCOVER THE PROPERTY</span><h2 id="property-title">Meet the space.<br /><em>Make it yours.</em></h2></div>
-              <p>Explore the actual shopfronts, approach, entrances and surroundings. Choose a view to get a closer look before visiting.</p>
-            </div>
-            <div className="experience-explorer-shell">
-              <figure className="experience-explorer-image">
-                <Image key={propertyViews[activeView].photo} src={images[propertyViews[activeView].photo].src} alt={images[propertyViews[activeView].photo].alt} fill sizes="(max-width: 760px) 100vw, 68vw" />
-                <figcaption><FiCamera /> PROPERTY PHOTOGRAPH · {String(activeView + 1).padStart(2, "0")} / 05</figcaption>
-                {activeView === 0 && <>
-                  <button className="experience-pin pin-front" aria-label="Explore shopfront photograph" onClick={() => setActiveView(2)}><span>+</span><small>Shopfront</small></button>
-                  <button className="experience-pin pin-road" aria-label="Explore road and parking photograph" onClick={() => setActiveView(1)}><span>+</span><small>Road access</small></button>
-                </>}
-              </figure>
-              <div className="experience-explorer-panel">
-                <span className="experience-panel-tag">SELECT A VIEW</span>
-                <div className="experience-view-tabs" aria-label="Property viewpoints">
-                  {propertyViews.map((item,i) => <button key={item.label} type="button" aria-pressed={activeView===i} className={activeView===i?"selected":""} onClick={() => setActiveView(i)}><span>{String(i+1).padStart(2,"0")}</span>{item.label}<FiArrowUpRight /></button>)}
-                </div>
-                <div className="experience-view-description" aria-live="polite">
-                  <h3>{propertyViews[activeView].title}</h3>
-                  <p>{propertyViews[activeView].description}</p>
-                  <a href="#contact" onClick={() => enquiry("Site visit")}>See it in person <FiArrowUpRight /></a>
-                </div>
+        <div className="glass-overview wrap">
+          <span><span className="glass-dot" /> Enquire for current availability</span>
+          <span>Commercial spaces · Direct owner contact</span>
+          <a href="#location">See location <FiArrowUpRight /></a>
+        </div>
+        <section className="glass-explore section wrap" id="property" aria-labelledby="property-title">
+          <div className="glass-section-heading">
+            <div><span className="glass-eyebrow">Explore the property</span><h2 id="property-title">Get to know the place.</h2></div>
+            <p>Tap a view to look around. All five photographs are of the actual property.</p>
+          </div>
+          <div className="glass-explorer">
+            <figure className="glass-explorer-photo">
+              <Image key={propertyViews[activeView].photo} src={images[propertyViews[activeView].photo].src} alt={images[propertyViews[activeView].photo].alt} fill sizes="(max-width:760px) 100vw,65vw" />
+              <figcaption className="glass-photo-tag"><FiCamera /> {String(activeView + 1).padStart(2,"0")} / 05</figcaption>
+              {activeView===0 && <>
+                <button className="glass-hotspot glass-hotspot-front" aria-label="Explore shopfront photograph" onClick={()=>setActiveView(2)}><span>+</span>Shopfront</button>
+                <button className="glass-hotspot glass-hotspot-road" aria-label="Explore road and parking photograph" onClick={()=>setActiveView(1)}><span>+</span>Road access</button>
+              </>}
+              <div className="glass-segments" aria-label="Property viewpoints">
+                {propertyViews.map((item,i)=><button type="button" aria-pressed={activeView===i} className={activeView===i?"selected":""} key={item.label} onClick={()=>setActiveView(i)}>{item.label}</button>)}
               </div>
-            </div>
-            <div className="experience-facilities" aria-label="Property features">
-              {benefits.map(({icon: Icon, title, text}) => <div key={title}><Icon aria-hidden="true" /><span><strong>{title}</strong><small>{text}</small></span></div>)}
-            </div>
+            </figure>
+            <aside className="glass-detail" aria-live="polite">
+              <span className="glass-detail-number">{String(activeView+1).padStart(2,"0")} <small>/ 05 VIEW</small></span>
+              <h3>{propertyViews[activeView].title}</h3><p>{propertyViews[activeView].description}</p>
+              <a className="glass-action-primary" href="#contact" onClick={()=>enquiry("Site visit")}>See it in person <FiArrowUpRight /></a>
+              <div className="glass-detail-controls">
+                <button type="button" aria-label="Previous property viewpoint" onClick={()=>setActiveView(i=>(i+propertyViews.length-1)%propertyViews.length)}><FiArrowLeft /></button>
+                <button type="button" aria-label="Next property viewpoint" onClick={()=>setActiveView(i=>(i+1)%propertyViews.length)}><FiArrowRight /></button>
+              </div>
+            </aside>
+          </div>
+          <div className="glass-features" aria-label="Property facilities">
+            {benefits.map(({icon:Icon,title,text})=><div key={title}><span className="glass-feature-icon"><Icon aria-hidden="true" /></span><strong>{title}</strong><small>{text}</small></div>)}
           </div>
         </section>
         <section className="about-section" id="about" aria-labelledby="about-title">
@@ -181,8 +183,8 @@ export default function Home() {
               <figcaption><FiCamera /> A glimpse of local business at the property · Actual photograph</figcaption>
             </figure>
             <div className="about-copy">
-              <span className="experience-kicker"><span /> 02 / THE PEOPLE BEHIND THE PLACE</span>
-              <h2 id="about-title">Rooted locally.<br /><em>Focused on growth.</em></h2>
+              <span className="glass-eyebrow">Our story</span>
+              <h2 id="about-title">Local roots.<br />Real opportunity.</h2>
               <p className="about-lead">Every business starts with a place to call its own.</p>
               <p>Jha Ji Commercial Properties is centered on a simple idea: give local entrepreneurs practical commercial spaces in a well-connected location. Situated on NH-527B at Basauli Chowk, Rahika, our property brings shops and business rooms close to the communities and markets they serve.</p>
               <p>Whether you are opening your first shop or expanding an existing business, our approach is straightforward. Explore the actual property, discuss your requirements and speak directly with the owner about availability and rental terms.</p>
@@ -192,7 +194,7 @@ export default function Home() {
         </section>
         <section id="gallery" className="section gallery-section" aria-labelledby="gallery-title">
           <div className="wrap">
-            <div className="section-header"><div><span className="experience-kicker"><span /> 03 / THROUGH OUR LENS</span><h2 id="gallery-title">See the space <em>for yourself.</em></h2></div><p>Swipe through actual photographs of the property, or tap any image for a closer view.</p></div>
+            <div className="section-header"><div><span className="glass-eyebrow">Photos</span><h2 id="gallery-title">Inside the property.</h2></div><p>Swipe through actual photographs of the property, or tap any image for a closer view.</p></div>
             <div className="gallery-grid">
               {images.map((photo, i) => <button key={photo.src} type="button" className={i === 0 ? "gallery-card gallery-main" : "gallery-card"} onClick={e => showPhoto(i, e.currentTarget)} aria-label={"View " + photo.title}>
                 <span className="gallery-image"><Image src={photo.src} alt={photo.alt} fill sizes={i === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"} style={{objectPosition: i===3 ? "center 42%" : "center"}} /></span>
@@ -203,13 +205,13 @@ export default function Home() {
           </div>
         </section>
         <section className="section wrap use-section" aria-labelledby="use-title">
-          <div><span className="experience-kicker"><span /> 04 / YOUR BUSINESS, YOUR SPACE</span><h2 id="use-title">Make it <em>your own.</em></h2><p className="section-description">Tell us what you’re planning. We’ll discuss suitable spaces, rental terms and current availability with you.</p></div>
+          <div><span className="glass-eyebrow">Choose your business</span><h2 id="use-title">Make it <em>your own.</em></h2><p className="section-description">Tell us what you’re planning. We’ll discuss suitable spaces, rental terms and current availability with you.</p></div>
           <div className="business-grid">{businessTypes.map(type => <a key={type} href="#contact" onClick={() => enquiry("Rental enquiry", type)}><span><FiCheck />{type}</span><FiArrowUpRight /></a>)}</div>
         </section>
         <section className="location-section experience-location" id="location" aria-labelledby="location-title">
           <div className="wrap">
             <div className="experience-location-head">
-              <div><span className="experience-kicker"><span /> 05 / CONNECTED TO WHAT MATTERS</span><h2 id="location-title">A highway address.<br /><em>A wider reach.</em></h2></div>
+              <div><span className="glass-eyebrow">Location</span><h2 id="location-title">Here is your<br />next address.</h2></div>
               <div><p>Situated on NH-527B at Basauli Chowk, Rahika, with access to the surrounding Madhubani and Darbhanga markets.</p><a className="experience-location-link" href={DIRECTIONS} target="_blank" rel="noopener noreferrer">Open in Google Maps <FiArrowUpRight /></a></div>
             </div>
             <div className="experience-location-visual">
@@ -230,8 +232,8 @@ export default function Home() {
         <section className="section contact-section" id="contact" aria-labelledby="contact-title">
           <div className="wrap contact-grid">
             <div className="contact-copy">
-              <span className="experience-kicker"><span /> 06 / LET’S TALK BUSINESS</span>
-              <h2 id="contact-title">Your next business<br /> starts <em>here.</em></h2>
+              <span className="glass-eyebrow">Get in touch</span>
+              <h2 id="contact-title">Let’s make<br />your move.</h2>
               <p>Ask about available shops, rental details or arrange a visit. Speak directly with the property owner.</p>
               <div className="contact-person"><small>PROPERTY OWNER</small><strong>Guddu Jha</strong><a href={PHONE}><FiPhone /> +91 94316 36417</a></div>
               <a className="button button-gold" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><FaWhatsapp /> Chat on WhatsApp <FiArrowUpRight /></a>
@@ -254,7 +256,13 @@ export default function Home() {
         <div className="wrap footer-grid"><div><Brand light /><p>Commercial properties for rent in Rahika, Madhubani, Bihar.</p></div><div><h3>Explore</h3>{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><h3>Contact</h3><a href={PHONE}>+91 94316 36417</a><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp <FiArrowUpRight /></a><p>{ADDRESS}</p></div></div>
         <div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Jha Ji Commercial Properties.</span><span>Original property photographs · Madhubani, Bihar</span></div>
       </footer>
-      <div className="mobile-actions"><a href={PHONE}><FiPhone /> Call</a><a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><FaWhatsapp /> WhatsApp</a></div>
+      <nav className="glass-mobile-dock" aria-label="Quick navigation">
+        <a href="#home"><FiHome /><span>Home</span></a>
+        <a href="#property"><FiShoppingBag /><span>Explore</span></a>
+        <a href="#gallery"><FiCamera /><span>Photos</span></a>
+        <a href="#location"><FiMapPin /><span>Map</span></a>
+        <a href="#contact"><FiPhone /><span>Contact</span></a>
+      </nav>
       <dialog ref={galleryDialog} className="photo-dialog" aria-label="Property image gallery" onClick={e => {if(e.target === e.currentTarget) closeGallery();}} onKeyDown={e => {if(e.key==="ArrowLeft")changePhoto(-1); if(e.key==="ArrowRight")changePhoto(1);}}>
         <div className="dialog-top"><span>Property photographs · {activePhoto + 1} / {images.length}</span><button aria-label="Close gallery" onClick={closeGallery}><FiX /></button></div>
         <div className="dialog-image"><Image src={images[activePhoto].src} alt={images[activePhoto].alt} fill sizes="90vw" style={{objectFit:"contain"}} /></div>
