@@ -17,7 +17,7 @@ const images = [
   { src: "/images/atmsideview.jpg", title: "ATM-side view", detail: "Another perspective of the commercial frontage", alt: "Side view of the storefronts close to the ATM" },
   { src: "/images/shopshutter.jpg", title: "Shopfront & entrance", detail: "Street-level shop shutters and nearby ATM", alt: "Blue shutter of a shop next to the ATM entrance" },
 ];
-const nav = [["Property", "#property"], ["Gallery", "#gallery"], ["Location", "#location"], ["Contact", "#contact"]];
+const nav = [["About us", "#about"], ["Property", "#property"], ["Gallery", "#gallery"], ["Location", "#location"], ["Contact", "#contact"]];
 const benefits = [
   { icon: FiShoppingBag, title: "Commercial spaces", text: "Shops and rooms suitable for a range of local businesses." },
   { icon: FiMap, title: "NH-527B frontage", text: "Visible storefronts on the Darbhanga–Jainagar national highway corridor." },
@@ -137,6 +137,22 @@ export default function Home() {
           </div>
           <div className="benefits-grid">
             {benefits.map(({icon: Icon, title, text}) => <article className="benefit" key={title}><Icon /><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </section>
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div className="wrap about-grid">
+            <figure className="about-photo">
+              <div className="about-photo-image"><Image src="/images/shop1.jpg" alt="Actual interior of an existing retail shop at the property" fill sizes="(max-width: 680px) 100vw, 48vw" /></div>
+              <figcaption><FiCamera /> A glimpse of local business at the property · Actual photograph</figcaption>
+            </figure>
+            <div className="about-copy">
+              <div className="eyebrow"><span /> ABOUT US · OUR STORY</div>
+              <h2 id="about-title">Rooted locally.<br /><em>Focused on growth.</em></h2>
+              <p className="about-lead">Every business starts with a place to call its own.</p>
+              <p>Jha Ji Commercial Properties is centered on a simple idea: give local entrepreneurs practical commercial spaces in a well-connected location. Situated on NH-527B at Basauli Chowk, Rahika, our property brings shops and business rooms close to the communities and markets they serve.</p>
+              <p>Whether you are opening your first shop or expanding an existing business, our approach is straightforward. Explore the actual property, discuss your requirements and speak directly with the owner about availability and rental terms.</p>
+              <div className="about-owner"><div><span>PROPERTY OWNER</span><strong>Guddu Jha</strong></div><a href="#contact" className="text-link" onClick={() => enquiry("Site visit")}>Meet &amp; explore the property <FiArrowUpRight /></a></div>
+            </div>
           </div>
         </section>
         <section id="gallery" className="section gallery-section" aria-labelledby="gallery-title">
