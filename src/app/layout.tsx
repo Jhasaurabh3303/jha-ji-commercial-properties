@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
 import "./globals.css";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://your-domain.vercel.app"), // Deployment ke baad apna domain yaha replace karna
+  metadataBase: new URL("https://jha-ji-commercial-properties.vercel.app"),
 
   title: {
     default: "Jha Ji Commercial Properties | Commercial Shops for Rent in Madhubani",
@@ -19,6 +11,8 @@ export const metadata: Metadata = {
 
   description:
     "Premium commercial shops and rooms available for rent at Basauli Chowk, Rahika, Madhubani Road, Bihar. Ideal for offices, showrooms, medical stores, salons, cafes and growing businesses.",
+
+  alternates: { canonical: "/" },
 
   keywords: [
     "Commercial Shop for Rent",
@@ -47,7 +41,7 @@ export const metadata: Metadata = {
     description:
       "Premium commercial shops & rooms available for rent in Madhubani, Bihar.",
 
-    url: "https://your-domain.vercel.app",
+    url: "https://jha-ji-commercial-properties.vercel.app",
 
     siteName: "Jha Ji Commercial Properties",
 
@@ -95,7 +89,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={poppins.className}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
