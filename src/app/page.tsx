@@ -188,7 +188,7 @@ export default function Home() {
         <div className="native-bar">
           <Brand />
           <div className="native-header-controls">
-            <button type="button" className="circle-control" aria-label="Appearance settings" onClick={()=>appearanceRef.current?.showModal()}>{appearance==="dark"?<FiMoon/>:appearance==="light"?<FiSun/>:<FiMonitor/>}</button>
+            <button type="button" className="circle-control theme-control" aria-label="Appearance settings" onClick={()=>appearanceRef.current?.showModal()}>{appearance==="dark"?<FiMoon/>:appearance==="light"?<FiSun/>:<FiMonitor/>}<span>Theme</span></button>
             <button type="button" className="circle-control saved-control" aria-label={saved?"Remove saved property":"Save property"} aria-pressed={saved} onClick={toggleSave}><FiHeart fill={saved?"currentColor":"none"}/></button>
           </div>
         </div>
