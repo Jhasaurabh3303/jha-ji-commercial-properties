@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowUpRight, FiArrowRight, FiArrowLeft, FiMapPin, FiPhone, FiMenu, FiX, FiCamera, FiCheck, FiMaximize2, FiZap, FiTruck, FiShoppingBag, FiMap, FiChevronDown } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowRight, FiArrowLeft, FiMapPin, FiPhone, FiMenu, FiX, FiCamera, FiCheck, FiMaximize2, FiZap, FiTruck, FiShoppingBag, FiMap, FiChevronDown, FiArrowDownRight } from "react-icons/fi";
 import { FaWhatsapp, FaPlaneDeparture } from "react-icons/fa";
 
 const PHONE = "tel:+919431636417";
@@ -17,7 +17,7 @@ const images = [
   { src: "/images/atmsideview.jpg", title: "ATM-side view", detail: "Another perspective of the commercial frontage", alt: "Side view of the storefronts close to the ATM" },
   { src: "/images/shopshutter.jpg", title: "Shopfront & entrance", detail: "Street-level shop shutters and nearby ATM", alt: "Blue shutter of a shop next to the ATM entrance" },
 ];
-const nav = [["About us", "#about"], ["Property", "#property"], ["Gallery", "#gallery"], ["Location", "#location"], ["Contact", "#contact"]];
+const nav = [["Property", "#property"], ["Gallery", "#gallery"], ["Location", "#location"], ["About us", "#about"], ["Contact", "#contact"]];
 const benefits = [
   { icon: FiShoppingBag, title: "Commercial spaces", text: "Shops and rooms suitable for a range of local businesses." },
   { icon: FiMap, title: "NH-527B frontage", text: "Visible storefronts on the Darbhanga–Jainagar national highway corridor." },
@@ -27,6 +27,19 @@ const benefits = [
   { icon: FiShoppingBag, title: "Recognizable frontage", text: "Existing shopfronts and the nearby ATM landmark make the property easy to identify." },
 ];
 const businessTypes = ["Retail & kirana", "Medical shop", "Office", "Salon", "Café", "Showroom", "Gym", "Other"];
+const propertyViews = [
+  { photo: 0, label: "Shopfront", title: "A street-facing business address", description: "Explore the actual commercial frontage on NH-527B, with practical spaces for local businesses." },
+  { photo: 1, label: "Road & parking", title: "Arrive directly from the highway", description: "The paved frontage and road-facing access make it easy for customers to reach the shops." },
+  { photo: 4, label: "Entrance", title: "Take a closer look at the shop entrance", description: "View the existing shutters and entrances in the original property photograph." },
+  { photo: 3, label: "ATM landmark", title: "An easy-to-recognize location", description: "See the property from the ATM side. A familiar landmark helps people find the frontage." },
+  { photo: 2, label: "Shop interior", title: "Picture your business here", description: "An actual example of a retail space at the property. Enquire about current units and rental terms." },
+];
+const destinations = [
+  { place: "Madhubani", km: "10", note: "District market & services", icon: FiMapPin },
+  { place: "Darbhanga Airport", km: "15", note: "Airport connectivity", icon: FaPlaneDeparture },
+  { place: "Darbhanga Market", km: "18", note: "Regional commercial centre", icon: FiShoppingBag },
+];
+
 function Brand({ light = false }: { light?: boolean }) {
   return <a href="#home" className={light ? "brand brand-light" : "brand"} aria-label="Jha Ji Commercial Properties home">
     <Image src="/images/logo.png" alt="Jha Ji Commercial Properties logo" width={64} height={64} priority={!light} />
@@ -37,6 +50,8 @@ function Brand({ light = false }: { light?: boolean }) {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
+  const [activeView, setActiveView] = useState(0);
+  const [activeDestination, setActiveDestination] = useState(0);
   const [intent, setIntent] = useState("Rental enquiry");
   const [business, setBusiness] = useState("");
   const [formError, setFormError] = useState("");
@@ -89,7 +104,7 @@ export default function Home() {
     setOpened(true);
   };
   return (
-    <div className="site" id="home">
+    <div className="site experience" id="home">
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="header">
         <div className="topline"><div className="wrap"><span><FiMapPin /> Basauli Chowk · Rahika, Madhubani</span><a href={PHONE}><FiPhone /> +91 94316 36417</a></div></div>
@@ -103,40 +118,60 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <section className="hero wrap" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <span className="eyebrow"><span /> COMMERCIAL LEASING · NH-527B · BIHAR</span>
-            <h1 id="hero-title">A place for<br className="desktop-break" /> your business<br className="desktop-break" /> <em>to grow.</em></h1>
-            <p className="hero-description">Commercial shops & rooms for rent at Basauli Chowk, Rahika, on NH-527B. Prime highway frontage with access to the Darbhanga and Madhubani markets.</p>
-            <div className="hero-buttons">
-              <a className="button button-dark" href="#contact" onClick={() => enquiry("Site visit")}>Arrange a site visit <FiArrowUpRight /></a>
-              <a className="button button-outline" href="#gallery">Explore property <FiArrowRight /></a>
+        <section className="experience-hero" aria-labelledby="hero-title">
+          <div className="experience-hero-photo"><Image src={images[0].src} alt={images[0].alt} fill priority sizes="100vw" /></div>
+          <div className="experience-hero-shade" />
+          <div className="wrap experience-hero-inner">
+            <div className="experience-hero-copy">
+              <span className="experience-kicker"><span /> MADHUBANI · BIHAR · NH-527B</span>
+              <h1 id="hero-title">A place for<br />your business<br /><em>to grow.</em></h1>
+              <p>Street-facing commercial shops and rooms in Basauli Chowk, Rahika. Discover an address for your next business.</p>
+              <div className="hero-buttons">
+                <a className="button experience-primary" href="#property">Explore the property <FiArrowDownRight /></a>
+                <a className="button experience-secondary" href="#contact" onClick={() => enquiry("Site visit")}>Arrange a visit <FiArrowUpRight /></a>
+              </div>
             </div>
-            <p className="hero-note"><span className="availability-dot" /> Enquire for current availability</p>
+            <div className="experience-hero-bottom">
+              <span className="experience-image-credit"><FiCamera /> Original property photograph</span><a href="#property" className="experience-scroll"><span>SCROLL TO EXPLORE</span><FiArrowDownRight /></a>
+            </div>
           </div>
-          <figure className="hero-visual">
-            <div className="hero-image"><Image src={images[0].src} alt={images[0].alt} fill priority sizes="(max-width: 760px) 100vw, 55vw" /></div>
-            <div className="hero-image-tag"><FiCamera /> ACTUAL PROPERTY PHOTO</div>
-            <figcaption className="hero-caption"><div><span>JHA JI COMMERCIAL PROPERTIES</span><strong>Basauli Chowk, Rahika</strong></div><a href="#location" aria-label="View property location"><FiMapPin /></a></figcaption>
-          </figure>
         </section>
-        <div className="fact-bar">
-          <div className="wrap facts">
-            <div><strong>30+</strong><span>Commercial shops</span></div>
-            <div><strong>NH-527B</strong><span>National highway frontage</span></div>
-            <div><strong>Parking</strong><span>Visitor access</span></div>
-            <div><strong>Rahika</strong><span>Madhubani, Bihar</span></div>
-          </div>
-        </div>
-        <section className="section wrap intro" id="property" aria-labelledby="property-title">
-          <div>
-            <div className="eyebrow"><span /> THE PROPERTY</div>
-            <h2 id="property-title">Built around<br /> <em>everyday business.</em></h2>
-            <p className="section-description">Choose a commercial space that fits the way you work. The property is situated on Madhubani Road at Basauli Chowk, with shops and rooms for a variety of business needs.</p>
-            <a className="text-link" href="#contact" onClick={() => enquiry("Rental enquiry")}>Ask about rental details <FiArrowUpRight /></a>
-          </div>
-          <div className="benefits-grid">
-            {benefits.map(({icon: Icon, title, text}) => <article className="benefit" key={title}><Icon /><h3>{title}</h3><p>{text}</p></article>)}
+        <div className="experience-proof"><div className="wrap experience-proof-inner">
+          <span className="experience-proof-label">THE ADDRESS<br /><strong>Basauli Chowk</strong></span>
+          <span><strong>30+</strong><small>Commercial shops</small></span>
+          <span><strong>NH-527B</strong><small>Highway frontage</small></span>
+          <span><strong>Rahika</strong><small>Madhubani, Bihar</small></span>
+        </div></div>
+        <section className="experience-explorer section" id="property" aria-labelledby="property-title">
+          <div className="wrap">
+            <div className="experience-section-intro">
+              <div><span className="experience-kicker"><span /> 01 / DISCOVER THE PROPERTY</span><h2 id="property-title">Meet the space.<br /><em>Make it yours.</em></h2></div>
+              <p>Explore the actual shopfronts, approach, entrances and surroundings. Choose a view to get a closer look before visiting.</p>
+            </div>
+            <div className="experience-explorer-shell">
+              <figure className="experience-explorer-image">
+                <Image key={propertyViews[activeView].photo} src={images[propertyViews[activeView].photo].src} alt={images[propertyViews[activeView].photo].alt} fill sizes="(max-width: 760px) 100vw, 68vw" />
+                <figcaption><FiCamera /> PROPERTY PHOTOGRAPH · {String(activeView + 1).padStart(2, "0")} / 05</figcaption>
+                {activeView === 0 && <>
+                  <button className="experience-pin pin-front" aria-label="Explore shopfront photograph" onClick={() => setActiveView(2)}><span>+</span><small>Shopfront</small></button>
+                  <button className="experience-pin pin-road" aria-label="Explore road and parking photograph" onClick={() => setActiveView(1)}><span>+</span><small>Road access</small></button>
+                </>}
+              </figure>
+              <div className="experience-explorer-panel">
+                <span className="experience-panel-tag">SELECT A VIEW</span>
+                <div className="experience-view-tabs" aria-label="Property viewpoints">
+                  {propertyViews.map((item,i) => <button key={item.label} type="button" aria-pressed={activeView===i} className={activeView===i?"selected":""} onClick={() => setActiveView(i)}><span>{String(i+1).padStart(2,"0")}</span>{item.label}<FiArrowUpRight /></button>)}
+                </div>
+                <div className="experience-view-description" aria-live="polite">
+                  <h3>{propertyViews[activeView].title}</h3>
+                  <p>{propertyViews[activeView].description}</p>
+                  <a href="#contact" onClick={() => enquiry("Site visit")}>See it in person <FiArrowUpRight /></a>
+                </div>
+              </div>
+            </div>
+            <div className="experience-facilities" aria-label="Property features">
+              {benefits.map(({icon: Icon, title, text}) => <div key={title}><Icon aria-hidden="true" /><span><strong>{title}</strong><small>{text}</small></span></div>)}
+            </div>
           </div>
         </section>
         <section className="about-section" id="about" aria-labelledby="about-title">
@@ -146,7 +181,7 @@ export default function Home() {
               <figcaption><FiCamera /> A glimpse of local business at the property · Actual photograph</figcaption>
             </figure>
             <div className="about-copy">
-              <div className="eyebrow"><span /> ABOUT US · OUR STORY</div>
+              <span className="experience-kicker"><span /> 02 / THE PEOPLE BEHIND THE PLACE</span>
               <h2 id="about-title">Rooted locally.<br /><em>Focused on growth.</em></h2>
               <p className="about-lead">Every business starts with a place to call its own.</p>
               <p>Jha Ji Commercial Properties is centered on a simple idea: give local entrepreneurs practical commercial spaces in a well-connected location. Situated on NH-527B at Basauli Chowk, Rahika, our property brings shops and business rooms close to the communities and markets they serve.</p>
@@ -157,7 +192,7 @@ export default function Home() {
         </section>
         <section id="gallery" className="section gallery-section" aria-labelledby="gallery-title">
           <div className="wrap">
-            <div className="section-header"><div><div className="eyebrow"><span /> PROPERTY IN FOCUS</div><h2 id="gallery-title">See the space <em>for yourself.</em></h2></div><p>Explore photographs of the actual property. Click any image for a closer view.</p></div>
+            <div className="section-header"><div><span className="experience-kicker"><span /> 03 / THROUGH OUR LENS</span><h2 id="gallery-title">See the space <em>for yourself.</em></h2></div><p>Swipe through actual photographs of the property, or tap any image for a closer view.</p></div>
             <div className="gallery-grid">
               {images.map((photo, i) => <button key={photo.src} type="button" className={i === 0 ? "gallery-card gallery-main" : "gallery-card"} onClick={e => showPhoto(i, e.currentTarget)} aria-label={"View " + photo.title}>
                 <span className="gallery-image"><Image src={photo.src} alt={photo.alt} fill sizes={i === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"} style={{objectPosition: i===3 ? "center 42%" : "center"}} /></span>
@@ -168,31 +203,34 @@ export default function Home() {
           </div>
         </section>
         <section className="section wrap use-section" aria-labelledby="use-title">
-          <div><div className="eyebrow"><span /> BUSINESS SPACES</div><h2 id="use-title">Make it <em>your own.</em></h2><p className="section-description">Tell us what you’re planning. We’ll discuss suitable spaces, rental terms and current availability with you.</p></div>
+          <div><span className="experience-kicker"><span /> 04 / YOUR BUSINESS, YOUR SPACE</span><h2 id="use-title">Make it <em>your own.</em></h2><p className="section-description">Tell us what you’re planning. We’ll discuss suitable spaces, rental terms and current availability with you.</p></div>
           <div className="business-grid">{businessTypes.map(type => <a key={type} href="#contact" onClick={() => enquiry("Rental enquiry", type)}><span><FiCheck />{type}</span><FiArrowUpRight /></a>)}</div>
         </section>
-        <section className="location-section" id="location" aria-labelledby="location-title">
-          <div className="wrap location-grid">
-            <div className="location-copy">
-              <div className="eyebrow"><span /> PRIME LOCATION · NH-527B</div><h2 id="location-title">Connected to <em>what matters.</em></h2>
-              <p>Located on the Darbhanga–Jainagar national highway at Basauli Chowk, Rahika. Easy to identify from the main road, with convenient access towards both Darbhanga and Madhubani.</p>
-              <div className="address-box"><FiMapPin /><div><strong>Jha Ji Commercial Properties</strong><span>{ADDRESS}</span></div></div>
-              <a className="button button-outline" href={DIRECTIONS} target="_blank" rel="noopener noreferrer">Get directions <FiArrowUpRight /></a>
+        <section className="location-section experience-location" id="location" aria-labelledby="location-title">
+          <div className="wrap">
+            <div className="experience-location-head">
+              <div><span className="experience-kicker"><span /> 05 / CONNECTED TO WHAT MATTERS</span><h2 id="location-title">A highway address.<br /><em>A wider reach.</em></h2></div>
+              <div><p>Situated on NH-527B at Basauli Chowk, Rahika, with access to the surrounding Madhubani and Darbhanga markets.</p><a className="experience-location-link" href={DIRECTIONS} target="_blank" rel="noopener noreferrer">Open in Google Maps <FiArrowUpRight /></a></div>
             </div>
-            <div className="map-panel"><iframe src={MAP} title="Map showing Basauli Chowk and nearby Madhubani Road" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /><div className="map-label"><FiMapPin /> Basauli Chowk · NH-527B</div></div>
-          </div>
-          <div className="wrap connectivity" aria-label="Nearby landmarks">
-            <div className="connectivity-heading"><span className="eyebrow"><span /> LOCATION ADVANTAGE</span><p>Key destinations within reach</p></div>
-            <div className="connectivity-grid">
-              {[{ icon: FaPlaneDeparture, place: "Darbhanga Airport", km: "15", note: "Airport connectivity" }, { icon: FiShoppingBag, place: "Darbhanga Market", km: "18", note: "Regional commercial centre" }, { icon: FiMapPin, place: "Madhubani", km: "10", note: "District market & services" }].map(({ icon: Icon, place, km, note }) => <article className="connectivity-card" key={place}><Icon aria-hidden="true" /><div><span className="connectivity-distance">~{km}<small> km</small></span><h3>{place}</h3><p>{note}</p></div></article>)}
+            <div className="experience-location-visual">
+              <div className="map-panel"><iframe src={MAP} title="Map showing Basauli Chowk and nearby Madhubani Road" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /><div className="map-label"><FiMapPin /> Basauli Chowk · NH-527B</div></div>
+              <div className="experience-route">
+                <div className="experience-route-top"><span>LOCATION ADVANTAGE</span><span>APPROX. DISTANCES</span></div>
+                <div className="experience-route-line" aria-hidden="true"><span/><span/><span/><span/></div>
+                <div className="experience-route-origin"><FiMapPin /><span><strong>Jha Ji Commercial Properties</strong><small>Basauli Chowk, Rahika · NH-527B</small></span></div>
+                <div className="experience-route-destinations" aria-label="Nearby destinations">
+                  {destinations.map(({place,km,note,icon:Icon},i) => <button type="button" key={place} aria-pressed={activeDestination===i} className={activeDestination===i?"selected":""} onClick={()=>setActiveDestination(i)}><Icon aria-hidden="true"/><span><strong>{place}</strong><small>{note}</small></span><b>~{km}<small> km</small></b></button>)}
+                </div>
+                <div className="experience-route-caption" aria-live="polite">Approximately {destinations[activeDestination].km} km to {destinations[activeDestination].place}. Confirm the actual route before travel.</div>
+              </div>
             </div>
-            <p className="connectivity-note">Approximate distances provided by the property owner; actual driving distances may vary by route. <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AS14_HphCp3.pdf?source=lsapps#page=3" target="_blank" rel="noopener noreferrer">NH-527B corridor information <FiArrowUpRight /></a></p>
+            <p className="experience-location-note">Approximate owner-supplied distances, not measured routes. <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AS14_HphCp3.pdf?source=lsapps#page=3" target="_blank" rel="noopener noreferrer">NH-527B corridor information <FiArrowUpRight /></a></p>
           </div>
         </section>
         <section className="section contact-section" id="contact" aria-labelledby="contact-title">
           <div className="wrap contact-grid">
             <div className="contact-copy">
-              <div className="eyebrow"><span /> LET’S TALK</div>
+              <span className="experience-kicker"><span /> 06 / LET’S TALK BUSINESS</span>
               <h2 id="contact-title">Your next business<br /> starts <em>here.</em></h2>
               <p>Ask about available shops, rental details or arrange a visit. Speak directly with the property owner.</p>
               <div className="contact-person"><small>PROPERTY OWNER</small><strong>Guddu Jha</strong><a href={PHONE}><FiPhone /> +91 94316 36417</a></div>
