@@ -30,9 +30,9 @@ const businessTypes = ["Retail & kirana", "Medical shop", "Office", "Salon", "Ca
 const glassTabs = [
   { id:"home", label:"Home", icon:FiHome },
   { id:"property", label:"Explore", icon:FiShoppingBag },
+  { id:"about", label:"Story", icon:FiInfo },
   { id:"gallery", label:"Photos", icon:FiCamera },
   { id:"location", label:"Map", icon:FiMapPin },
-  { id:"about", label:"Story", icon:FiInfo },
   { id:"contact", label:"Contact", icon:FiPhone },
 ];
 

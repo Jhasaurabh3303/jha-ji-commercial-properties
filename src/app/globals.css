@@ -841,3 +841,15 @@ p { line-height: 1.65; }
 }
 @media(prefers-reduced-motion:reduce){.ios-deep .deep-dock-lens,.ios-deep .deep-dock>a svg,.ios-deep .deep-photo-layer{transition:none!important;}.ios-deep .deep-hero-sheet,.ios-deep .deep-action-sheet{animation:none!important;}}
 @media(prefers-reduced-transparency:reduce){.ios-deep .deep-brand-pill,.ios-deep .deep-visit-pill,.ios-deep .deep-hero-sheet,.ios-deep .deep-property-pill,.ios-deep .deep-dock,.ios-deep .glass-photo-tag,.ios-deep .experience-route{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f4fafa;}.ios-deep .deep-widget-tray>div,.ios-deep .glass-segments{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#193842;}}
+
+/* Keep the complete headline, actions and availability visible on compact desktops. */
+@media(min-width:761px){
+  .ios-deep .deep-hero-sheet{padding:clamp(24px,3vw,40px);}
+  .experience.ios.ios-deep .deep-hero-sheet h1{font-size:clamp(45px,5.25vw,74px);line-height:.99;margin:20px 0 15px;}
+  .ios-deep .deep-hero-actions{margin-top:20px;}
+  .ios-deep .deep-live{margin-top:16px;}
+}
+@media(min-width:761px) and (max-width:950px){
+  .ios-deep .deep-hero-sheet{padding:23px;}
+  .experience.ios.ios-deep .deep-hero-sheet h1{font-size:clamp(42px,5.45vw,52px);}
+}
