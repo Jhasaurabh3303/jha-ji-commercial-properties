@@ -1,18 +1,45 @@
 # Jha Ji Commercial Properties
 
-A responsive commercial real-estate website presenting property information, facilities, photographs and enquiry options in one place.
+A modern, responsive commercial property website for shops and business spaces at Basauli Chowk, Rahika, Madhubani, Bihar.
 
-## Highlights
+[**Visit the live website ↗**](https://jha-ji-commercial-properties.vercel.app/)
 
-- Responsive landing page and navigation
-- Property gallery and facilities overview
-- Location and contact sections
-- Floating contact actions
-- Site metadata, sitemap and web app manifest
+![Jha Ji Commercial Properties live homepage](docs/screenshots/homepage.jpg)
 
-## Stack
+## Project overview
 
-Next.js · React · TypeScript · Tailwind CSS · Framer Motion · React Icons
+Designed to help local entrepreneurs explore the property, understand its NH-527B highway location and contact the owner directly for rental enquiries or site visits. The website uses the original property photography and an ivory, navy and gold visual identity.
+
+## Key features
+
+- Responsive desktop and mobile layout
+- Property facilities, business-space options and authentic About Us story
+- Original property photo gallery with an interactive image viewer
+- NH-527B location, embedded map and nearby destinations
+- Direct call and WhatsApp enquiry, including site-visit options
+- Search-friendly metadata, sitemap and web app manifest
+
+## Live screenshots
+
+### About us
+
+![About Us and Our Story](docs/screenshots/about.jpg)
+
+### Property gallery
+
+![Original property photographs](docs/screenshots/gallery.jpg)
+
+### Location and connectivity
+
+![Highway location and nearby destinations](docs/screenshots/location.jpg)
+
+### Enquiries and site visits
+
+![Contact and rental enquiry form](docs/screenshots/contact.jpg)
+
+## Technology
+
+Next.js · React · TypeScript · CSS
 
 ## Local development
 
@@ -21,17 +48,16 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
-npm run lint
 npm run build
 ```
 
-## Structure
+## Project structure
 
-- `src/app/` — application routes, layout and global styles
-- `src/components/` — reusable landing-page sections
-- `public/images/` — property and brand imagery
+- `src/app/` — site layout, landing page, styles, metadata and sitemap
+- `public/images/` — original property and brand imagery
+- `docs/screenshots/` — screenshots captured from the live website
 
-The repository contains the website source; it does not establish a property listing, price or availability guarantee.
+Hosted on Vercel. Rental availability and terms are confirmed directly with the property owner; nearby distances are approximate.
