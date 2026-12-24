@@ -72,3 +72,5 @@
   .fallback .brand{transform:none;}
   .fallback .goldline{width:130px;}
 }
+
+:global(html[data-theme=dark]) .intro,:global(html[data-theme=dark]) .fallback{--loader-gold:#62e0ca;color:#f3f4f7;background:radial-gradient(ellipse at 50% 40%,#203430,#0b0c0e 70%)}:global(html[data-theme=dark]) .brand{color:#f3f4f7}:global(html[data-theme=dark]) .sub{color:#91d8ca}@media(prefers-color-scheme:dark){:global(html:not([data-theme=light])) .intro,:global(html:not([data-theme=light])) .fallback{--loader-gold:#62e0ca;color:#f3f4f7;background:radial-gradient(ellipse at 50% 40%,#203430,#0b0c0e 70%)}:global(html:not([data-theme=light])) .brand{color:#f3f4f7}:global(html:not([data-theme=light])) .sub{color:#91d8ca}}

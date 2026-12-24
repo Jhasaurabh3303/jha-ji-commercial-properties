@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ArchitecturalLoader } from "./architectural-loader";
 
+export const viewport: Viewport = { width:"device-width", initialScale:1, viewportFit:"cover", themeColor:[{media:"(prefers-color-scheme: light)",color:"#f2f2f7"},{media:"(prefers-color-scheme: dark)",color:"#0b0c0e"}] };
 export const metadata: Metadata = {
   metadataBase: new URL("https://jha-ji-commercial-properties.vercel.app"),
 
@@ -91,7 +92,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{__html: "try{var t=localStorage.getItem('jj-appearance');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:'system'}catch(e){}"}} /></head>
       <body>
         <ArchitecturalLoader />
         {children}

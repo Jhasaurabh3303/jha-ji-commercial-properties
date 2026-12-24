@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowUpRight, FiArrowRight, FiArrowLeft, FiMapPin, FiPhone, FiMenu, FiX, FiCamera, FiCheck, FiMaximize2, FiZap, FiTruck, FiShoppingBag, FiMap, FiChevronDown, FiHome, FiInfo, FiCalendar, FiMessageSquare } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowRight, FiArrowLeft, FiMapPin, FiPhone, FiX, FiCamera, FiCheck, FiMaximize2, FiZap, FiTruck, FiShoppingBag, FiMap, FiChevronDown, FiInfo, FiCalendar, FiMessageSquare, FiSun, FiMoon, FiMonitor, FiHeart, FiShare2, FiSettings, FiChevronRight, FiCompass, FiGrid } from "react-icons/fi";
 import { FaWhatsapp, FaPlaneDeparture } from "react-icons/fa";
 
 const PHONE = "tel:+919431636417";
@@ -17,7 +17,6 @@ const images = [
   { src: "/images/atmsideview.jpg", title: "ATM-side view", detail: "Another perspective of the commercial frontage", alt: "Side view of the storefronts close to the ATM" },
   { src: "/images/shopshutter.jpg", title: "Shopfront & entrance", detail: "Street-level shop shutters and nearby ATM", alt: "Blue shutter of a shop next to the ATM entrance" },
 ];
-const nav = [["Property", "#property"], ["Gallery", "#gallery"], ["Location", "#location"], ["About us", "#about"], ["Contact", "#contact"]];
 const benefits = [
   { icon: FiShoppingBag, title: "Commercial spaces", text: "Shops and rooms suitable for a range of local businesses." },
   { icon: FiMap, title: "NH-527B frontage", text: "Visible storefronts on the Darbhanga–Jainagar national highway corridor." },
@@ -28,13 +27,14 @@ const benefits = [
 ];
 const businessTypes = ["Retail & kirana", "Medical shop", "Office", "Salon", "Café", "Showroom", "Gym", "Other"];
 const glassTabs = [
-  { id:"home", label:"Home", icon:FiHome },
-  { id:"property", label:"Explore", icon:FiShoppingBag },
-  { id:"about", label:"Story", icon:FiInfo },
+  { id:"home", label:"Discover", icon:FiCompass },
+  { id:"property", label:"Explore", icon:FiGrid },
   { id:"gallery", label:"Photos", icon:FiCamera },
   { id:"location", label:"Map", icon:FiMapPin },
-  { id:"contact", label:"Contact", icon:FiPhone },
+  { id:"contact", label:"Connect", icon:FiPhone },
 ];
+type Appearance = "system" | "light" | "dark";
+const appearanceOptions = [{id:"system",name:"System",icon:FiMonitor},{id:"light",name:"Light",icon:FiSun},{id:"dark",name:"Dark",icon:FiMoon}] as const;
 
 const propertyViews = [
   { photo: 0, label: "Shopfront", title: "A street-facing business address", description: "Explore the actual commercial frontage on NH-527B, with practical spaces for local businesses." },
@@ -58,6 +58,14 @@ function Brand({ light = false }: { light?: boolean }) {
 
 export default function Home() {
   const [currentTab, setCurrentTab] = useState("home");
+  const [appearance, setAppearance] = useState<Appearance>("system");
+  const [appearanceReady,setAppearanceReady]=useState(false);
+  const [saved, setSaved] = useState(false);
+  const [notice, setNotice] = useState("");
+  const appearanceRef = useRef<HTMLDialogElement>(null);
+  const touchStart = useRef<number | null>(null);
+  const scrollPositions = useRef<Record<string,number>>({});
+  const currentTabRef = useRef("home");
   const sheetRef = useRef<HTMLDialogElement>(null);
   const [activePhoto, setActivePhoto] = useState(0);
   const [activeView, setActiveView] = useState(0);
@@ -83,24 +91,64 @@ export default function Home() {
     return () => dialog?.removeEventListener("close", handleClose);
   }, []);
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame=0;
-      const probe=Math.min(window.innerHeight*.34, 280);
-      const sections=["property","about","gallery","location","contact"];
-      let target="home";
-      for (const id of sections) {
-        const e=document.getElementById(id);
-        if(e && e.getBoundingClientRect().top<=probe) target=id;
-      }
-      setCurrentTab(target);
+    try {
+      const m = localStorage.getItem("jj-appearance");
+      if(m==="light"||m==="dark"||m==="system") setAppearance(m);
+      setSaved(localStorage.getItem("jj-saved")==="true");
+    } catch {}
+    setAppearanceReady(true);
+    const syncTab = () => {
+      const id = location.hash.slice(1);
+      const next = id==="about"?"home":glassTabs.some(t=>t.id===id)?id:"home";
+      scrollPositions.current[currentTabRef.current] = window.scrollY;
+      currentTabRef.current=next;
+      setCurrentTab(next);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(id==="about") document.getElementById("about")?.scrollIntoView();
+        else window.scrollTo({top:scrollPositions.current[next]||0,behavior:"auto"});
+      }));
     };
-    const onScroll=()=>{ if(!frame) frame=window.requestAnimationFrame(update); };
-    window.addEventListener("scroll",onScroll,{passive:true});
-    window.addEventListener("hashchange",onScroll);
-    onScroll();
-    return()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("hashchange",onScroll);if(frame)window.cancelAnimationFrame(frame);};
+    syncTab();
+    window.addEventListener("hashchange",syncTab);
+    return ()=>window.removeEventListener("hashchange",syncTab);
   },[]);
+  useEffect(()=>{
+    if(!appearanceReady)return;
+    const root=document.documentElement;
+    root.dataset.theme=appearance;
+    const mq=window.matchMedia("(prefers-color-scheme: dark)");
+    function update(){
+      const dark=appearance==="dark"||(appearance==="system"&&mq.matches);
+      document.querySelectorAll('meta[name="theme-color"]').forEach(meta=>meta.setAttribute("content",dark?"#101112":"#f3f3f7"));
+    }
+    update();
+    mq.addEventListener("change",update);
+    return ()=>mq.removeEventListener("change",update);
+  },[appearance,appearanceReady]);
+  const selectAppearance=(mode:Appearance)=>{
+    setAppearance(mode);
+    try{localStorage.setItem("jj-appearance",mode);}catch{}
+  };
+  const toggleSave=()=>{
+    const value=!saved;
+    setSaved(value);
+    try{localStorage.setItem("jj-saved",String(value));}catch{}
+    setNotice(value?"Property saved on this device":"Property removed from saved");
+  };
+  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>setNotice(""),2400);return()=>clearTimeout(t)},[notice]);
+  const shareProperty=async()=>{
+    const url="https://jha-ji-commercial-properties.vercel.app/";
+    try{
+      if(navigator.share) await navigator.share({title:"Jha Ji Commercial Properties",url});
+      else if(navigator.clipboard){await navigator.clipboard.writeText(url);setNotice("Property link copied");}
+      else setNotice("Open the website URL to share.");
+    }catch(e){if(!(e instanceof DOMException&&e.name==="AbortError"))setNotice("Sharing unavailable on this device.");}
+  };
+  const swipe=(e:React.TouchEvent,change:(n:number)=>void)=>{
+    const x=touchStart.current;
+    touchStart.current=null;
+    if(x!==null){const delta=e.changedTouches[0].clientX-x;if(Math.abs(delta)>45)change(delta<0?1:-1)}
+  };
   const enquiry = (type: string, selectedBusiness = "") => {
     setIntent(type);
     setBusiness(selectedBusiness);
@@ -108,7 +156,7 @@ export default function Home() {
     setOpened(false);
   };
   const openSheet = () => sheetRef.current?.showModal();
-  const chooseSheet = (type: string) => { enquiry(type); sheetRef.current?.close(); setCurrentTab("contact"); window.location.hash="contact"; };
+  const chooseSheet = (type: string) => { enquiry(type); sheetRef.current?.close(); window.location.hash="contact"; };
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const values = new FormData(e.currentTarget);
@@ -134,122 +182,70 @@ export default function Home() {
     setOpened(true);
   };
   return (
-    <div className="site experience ios ios-deep" id="home">
+    <div className="native-app">
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="header glass-header deep-header">
-        <div className="deep-header-inner">
-          <div className="deep-brand-pill"><Brand /></div>
-          <div className="deep-island" aria-label="Current section"><span className="deep-island-dot"/><span>JHA JI</span><span className="deep-island-separator"/><strong>{glassTabs.find(t=>t.id===currentTab)?.label || "Home"}</strong></div>
-          <button type="button" className="deep-visit-pill" onClick={openSheet}><FiCalendar /><span>Book a visit</span><FiArrowUpRight /></button>
+      <header className="native-header">
+        <div className="native-bar">
+          <Brand />
+          <div className="native-header-controls">
+            <button type="button" className="circle-control" aria-label="Appearance settings" onClick={()=>appearanceRef.current?.showModal()}>{appearance==="dark"?<FiMoon/>:appearance==="light"?<FiSun/>:<FiMonitor/>}</button>
+            <button type="button" className="circle-control saved-control" aria-label={saved?"Remove saved property":"Save property"} aria-pressed={saved} onClick={toggleSave}><FiHeart fill={saved?"currentColor":"none"}/></button>
+          </div>
         </div>
       </header>
-      <main id="main">
-        <section className="deep-home wrap" aria-labelledby="hero-title">
-          <div className="deep-stage">
-            <Image src={images[0].src} alt={images[0].alt} fill priority sizes="100vw" className="deep-stage-photo" />
-            <div className="deep-stage-shade" />
-            <span className="deep-photo-label"><FiCamera /> Actual property</span>
-            <div className="deep-hero-sheet">
-              <span className="deep-grabber" aria-hidden="true" />
-              <span className="deep-kicker"><FiMapPin /> Rahika · Madhubani · NH-527B</span>
-              <h1 id="hero-title">Your next<br /> <em>business</em><br /> starts here.</h1>
-              <p>Explore commercial shops and rooms at Basauli Chowk. Speak directly to the owner about your rental needs.</p>
-              <div className="deep-hero-actions"><a href="#property" className="deep-main-action">Explore property <FiArrowRight /></a><button type="button" className="deep-round" aria-label="Plan a site visit" onClick={openSheet}><FiCalendar /></button></div>
-              <span className="deep-live"><span/> Enquire for current availability</span>
-            </div>
-            <div className="deep-property-pill"><span className="deep-property-icon"><FiMapPin /></span><span><small>Commercial space</small><strong>Basauli Chowk</strong><small>Madhubani Road · Rahika</small></span><a href="#location" aria-label="View property location"><FiArrowUpRight /></a></div>
-            <div className="deep-widget-tray" aria-label="Property overview">
-              <div><FiShoppingBag/><span><strong>30+</strong><small>Commercial shops</small></span></div>
-              <div><FiMap/><span><strong>NH-527B</strong><small>Highway frontage</small></span></div>
-              <div><FiTruck/><span><strong>Parking</strong><small>Paved frontage</small></span></div>
-            </div>
-          </div>
-        </section>
-        <section className="glass-explore section wrap" id="property" aria-labelledby="property-title">
-          <div className="glass-section-heading">
-            <div><span className="glass-eyebrow">Explore the property</span><h2 id="property-title">Get to know the place.</h2></div>
-            <p>Tap a view to look around. All five photographs are of the actual property.</p>
-          </div>
-          <div className="glass-explorer">
-            <figure className="glass-explorer-photo">
-              {propertyViews.map((view,i)=><Image key={view.photo} src={images[view.photo].src} alt={i===activeView?images[view.photo].alt:""} aria-hidden={i!==activeView} className={i===activeView?"deep-photo-layer active":"deep-photo-layer"} fill sizes="(max-width:760px) 100vw,65vw" />)}
-              <figcaption className="glass-photo-tag"><FiCamera /> {String(activeView + 1).padStart(2,"0")} / 05</figcaption>
-              {activeView===0 && <>
-                <button className="glass-hotspot glass-hotspot-front" aria-label="Explore shopfront photograph" onClick={()=>setActiveView(2)}><span>+</span>Shopfront</button>
-                <button className="glass-hotspot glass-hotspot-road" aria-label="Explore road and parking photograph" onClick={()=>setActiveView(1)}><span>+</span>Road access</button>
-              </>}
-              <div className="glass-segments" aria-label="Property viewpoints">
-                {propertyViews.map((item,i)=><button type="button" aria-pressed={activeView===i} className={activeView===i?"selected":""} key={item.label} onClick={()=>setActiveView(i)}>{item.label}</button>)}
+      <main id="main" className="app-content">
+        <section id="home" hidden={currentTab!=="home"} className="app-panel">
+          <div className="large-title"><span className="section-kicker">MADHUBANI, BIHAR</span><h1>Discover<span>.</span></h1><p>Find a place to grow your business.</p></div>
+          <div className="home-grid">
+            <article className="feature-property">
+              <div className="feature-image" onTouchStart={e=>touchStart.current=e.touches[0].clientX} onTouchEnd={e=>swipe(e,n=>setActiveView(i=>(i+n+propertyViews.length)%propertyViews.length))}>
+                {propertyViews.map((view,i)=><Image key={view.photo} src={images[view.photo].src} alt={i===activeView?images[view.photo].alt:""} aria-hidden={i!==activeView} fill priority={i===0} sizes="(max-width:780px) 100vw,62vw" className={i===activeView?"photo-layer active":"photo-layer"}/>)}
+                <div className="image-shade"/>
+                <span className="glass-badge"><FiCamera/> Actual property</span>
+                <button className="photo-action" type="button" aria-label="Share property" onClick={shareProperty}><FiShare2/></button>
+                <div className="image-copy"><span>COMMERCIAL PROPERTY</span><h2>Jha Ji<br/>Commercial Properties</h2><p><FiMapPin/> Basauli Chowk, Rahika</p></div>
+                <div className="page-control">{propertyViews.map((v,i)=><button key={v.label} aria-label={"View "+v.label} aria-pressed={activeView===i} onClick={()=>setActiveView(i)} className={activeView===i?"selected":""}/>)}</div>
+                <button className="image-prev" aria-label="Previous property photo" onClick={()=>setActiveView(i=>(i+4)%5)}><FiArrowLeft/></button>
+                <button className="image-next" aria-label="Next property photo" onClick={()=>setActiveView(i=>(i+1)%5)}><FiArrowRight/></button>
               </div>
-            </figure>
-            <aside className="glass-detail" aria-live="polite">
-              <span className="glass-detail-number">{String(activeView+1).padStart(2,"0")} <small>/ 05 VIEW</small></span>
-              <h3>{propertyViews[activeView].title}</h3><p>{propertyViews[activeView].description}</p>
-              <a className="glass-action-primary" href="#contact" onClick={()=>enquiry("Site visit")}>See it in person <FiArrowUpRight /></a>
-              <div className="glass-detail-controls">
-                <button type="button" aria-label="Previous property viewpoint" onClick={()=>setActiveView(i=>(i+propertyViews.length-1)%propertyViews.length)}><FiArrowLeft /></button>
-                <button type="button" aria-label="Next property viewpoint" onClick={()=>setActiveView(i=>(i+1)%propertyViews.length)}><FiArrowRight /></button>
-              </div>
-            </aside>
-          </div>
-          <div className="glass-features" aria-label="Property facilities">
-            {benefits.map(({icon:Icon,title,text})=><div key={title}><span className="glass-feature-icon"><Icon aria-hidden="true" /></span><strong>{title}</strong><small>{text}</small></div>)}
-          </div>
-        </section>
-        <section className="about-section" id="about" aria-labelledby="about-title">
-          <div className="wrap about-grid">
-            <figure className="about-photo">
-              <div className="about-photo-image"><Image src="/images/shop1.jpg" alt="Actual interior of an existing retail shop at the property" fill sizes="(max-width: 680px) 100vw, 48vw" /></div>
-              <figcaption><FiCamera /> A glimpse of local business at the property · Actual photograph</figcaption>
-            </figure>
-            <div className="about-copy">
-              <span className="glass-eyebrow">Our story</span>
-              <h2 id="about-title">Local roots.<br />Real opportunity.</h2>
-              <p className="about-lead">Every business starts with a place to call its own.</p>
-              <p>Jha Ji Commercial Properties is centered on a simple idea: give local entrepreneurs practical commercial spaces in a well-connected location. Situated on NH-527B at Basauli Chowk, Rahika, our property brings shops and business rooms close to the communities and markets they serve.</p>
-              <p>Whether you are opening your first shop or expanding an existing business, our approach is straightforward. Explore the actual property, discuss your requirements and speak directly with the owner about availability and rental terms.</p>
-              <div className="about-owner"><div><span>PROPERTY OWNER</span><strong>Guddu Jha</strong></div><a href="#contact" className="text-link" onClick={() => enquiry("Site visit")}>Meet &amp; explore the property <FiArrowUpRight /></a></div>
+              <div className="feature-bottom"><div><span className="availability"><i/> Contact for availability</span><strong>Shops &amp; commercial rooms</strong><small>Direct from the property owner</small></div><button className="primary-action" onClick={openSheet}>Plan visit <FiArrowUpRight/></button></div>
+            </article>
+            <div className="home-aside">
+              <div className="card fact-card"><div className="card-heading"><span className="icon-tile teal"><FiGrid/></span><div><h3>At a glance</h3><small>Property overview</small></div></div><div className="facts-grid"><div><strong>30+</strong><small>Commercial shops</small></div><div><strong>NH-527B</strong><small>Highway frontage</small></div><div><strong>Parking</strong><small>Paved frontage</small></div><div><strong>Rahika</strong><small>Prime location</small></div></div><a className="list-navigation" href="#property">View property details <FiChevronRight/></a></div>
+              <div className="card nearby-card"><div className="card-heading"><span className="icon-tile blue"><FiMapPin/></span><div><h3>Well connected</h3><small>Approximate distances</small></div></div>{destinations.map(({place,km,icon:Icon})=><a href="#location" key={place} className="nearby-row"><Icon/><span>{place}</span><b>{km} km</b><FiChevronRight/></a>)}</div>
             </div>
           </div>
-        </section>
-        <section id="gallery" className="section gallery-section" aria-labelledby="gallery-title">
-          <div className="wrap">
-            <div className="section-header"><div><span className="glass-eyebrow">Photos</span><h2 id="gallery-title">Inside the property.</h2></div><p>Tap any original property photograph to open the full-screen viewer.</p></div>
-            <div className="gallery-grid">
-              {images.map((photo, i) => <button key={photo.src} type="button" className={i === 0 ? "gallery-card gallery-main" : "gallery-card"} onClick={e => showPhoto(i, e.currentTarget)} aria-label={"View " + photo.title}>
-                <span className="gallery-image"><Image src={photo.src} alt={photo.alt} fill sizes={i === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"} style={{objectPosition: i===3 ? "center 42%" : "center"}} /></span>
-                <span className="gallery-info"><span><strong>{photo.title}</strong><small>{photo.detail}</small></span><FiMaximize2 /></span>
-              </button>)}
-            </div>
-            <p className="photo-note"><FiCamera /> Actual property photographs. Images are not an indication of current unit availability.</p>
+          <div className="section-heading"><h2>Explore more</h2><span>Find your fit</span></div>
+          <div className="quick-grid">
+            <a href="#property" className="quick-card"><span className="icon-tile teal"><FiShoppingBag/></span><strong>Commercial spaces</strong><small>See shops &amp; facilities</small><FiChevronRight/></a>
+            <a href="#gallery" className="quick-card"><span className="icon-tile violet"><FiCamera/></span><strong>Photo tour</strong><small>Five original views</small><FiChevronRight/></a>
+            <a href="#location" className="quick-card"><span className="icon-tile blue"><FiMap/></span><strong>Location</strong><small>Find the property</small><FiChevronRight/></a>
+            <a href="#contact" className="quick-card"><span className="icon-tile orange"><FiMessageSquare/></span><strong>Get in touch</strong><small>Speak to Guddu Jha</small><FiChevronRight/></a>
           </div>
+          <section id="about" className="story-card card"><div className="story-image"><Image src="/images/shop1.jpg" alt="Actual shop interior" fill sizes="(max-width:780px) 100vw,40vw"/></div><div><span className="section-kicker">OUR STORY</span><h2>Local roots.<br/>Real opportunity.</h2><p>Jha Ji Commercial Properties makes practical commercial spaces available to entrepreneurs at Basauli Chowk, Rahika. From your first shop to your next business expansion, explore the actual property and discuss your requirements directly with the owner.</p><a href="#contact" className="text-link">Meet the owner <FiArrowUpRight/></a></div></section>
         </section>
-        <section className="section wrap use-section" aria-labelledby="use-title">
-          <div><span className="glass-eyebrow">Choose your business</span><h2 id="use-title">Make it <em>your own.</em></h2><p className="section-description">Tell us what you’re planning. We’ll discuss suitable spaces, rental terms and current availability with you.</p></div>
-          <div className="business-grid">{businessTypes.map(type => <a key={type} href="#contact" onClick={() => enquiry("Rental enquiry", type)}><span><FiCheck />{type}</span><FiArrowUpRight /></a>)}</div>
-        </section>
-        <section className="location-section experience-location" id="location" aria-labelledby="location-title">
-          <div className="wrap">
-            <div className="experience-location-head">
-              <div><span className="glass-eyebrow">Location</span><h2 id="location-title">Here is your<br />next address.</h2></div>
-              <div><p>Situated on NH-527B at Basauli Chowk, Rahika, with access to the surrounding Madhubani and Darbhanga markets.</p><a className="experience-location-link" href={DIRECTIONS} target="_blank" rel="noopener noreferrer">Open in Google Maps <FiArrowUpRight /></a></div>
-            </div>
-            <div className="experience-location-visual">
-              <div className="map-panel"><iframe src={MAP} title="Map showing Basauli Chowk and nearby Madhubani Road" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /><div className="map-label"><FiMapPin /> Basauli Chowk · NH-527B</div></div>
-              <div className="experience-route">
-                <div className="experience-route-top"><span>LOCATION ADVANTAGE</span><span>APPROX. DISTANCES</span></div>
-                <div className="experience-route-line" aria-hidden="true"><span/><span/><span/><span/></div>
-                <div className="experience-route-origin"><FiMapPin /><span><strong>Jha Ji Commercial Properties</strong><small>Basauli Chowk, Rahika · NH-527B</small></span></div>
-                <div className="experience-route-destinations" aria-label="Nearby destinations">
-                  {destinations.map(({place,km,note,icon:Icon},i) => <button type="button" key={place} aria-pressed={activeDestination===i} className={activeDestination===i?"selected":""} onClick={()=>setActiveDestination(i)}><Icon aria-hidden="true"/><span><strong>{place}</strong><small>{note}</small></span><b>~{km}<small> km</small></b></button>)}
-                </div>
-                <div className="experience-route-caption" aria-live="polite">Approximately {destinations[activeDestination].km} km to {destinations[activeDestination].place}. Confirm the actual route before travel.</div>
-              </div>
-            </div>
-            <p className="experience-location-note">Approximate owner-supplied distances, not measured routes. <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AS14_HphCp3.pdf?source=lsapps#page=3" target="_blank" rel="noopener noreferrer">NH-527B corridor information <FiArrowUpRight /></a></p>
+        <section id="property" hidden={currentTab!=="property"} className="app-panel">
+          <div className="large-title"><span className="section-kicker">THE PROPERTY</span><h1>Explore<span>.</span></h1><p>Look around the actual commercial spaces.</p></div>
+          <div className="explore-grid">
+            <div className="card explorer-card"><div className="explorer-image" onTouchStart={e=>touchStart.current=e.touches[0].clientX} onTouchEnd={e=>swipe(e,n=>setActiveView(i=>(i+n+5)%5))}>{propertyViews.map((view,i)=><Image key={view.photo} src={images[view.photo].src} alt={i===activeView?images[view.photo].alt:""} aria-hidden={i!==activeView} fill sizes="(max-width:780px) 100vw,60vw" className={i===activeView?"photo-layer active":"photo-layer"}/>)}<span className="glass-badge">{activeView+1} / 5</span><button className="image-prev" aria-label="Previous viewpoint" onClick={()=>setActiveView(i=>(i+4)%5)}><FiArrowLeft/></button><button className="image-next" aria-label="Next viewpoint" onClick={()=>setActiveView(i=>(i+1)%5)}><FiArrowRight/></button></div><div className="segment-scroll">{propertyViews.map((v,i)=><button key={v.label} aria-pressed={activeView===i} onClick={()=>setActiveView(i)}>{v.label}</button>)}</div><div className="detail-copy"><h2>{propertyViews[activeView].title}</h2><p>{propertyViews[activeView].description}</p><button className="primary-action" onClick={openSheet}>See it in person <FiArrowUpRight/></button></div></div>
+            <div className="card grouped-card"><div className="card-heading"><span className="icon-tile teal"><FiInfo/></span><div><h3>Property facilities</h3><small>Built for everyday business</small></div></div>{benefits.map(({icon:Icon,title,text})=><div className="grouped-row" key={title}><span className="icon-tile small"><Icon/></span><span><strong>{title}</strong><small>{text}</small></span></div>)}</div>
           </div>
+          <div className="section-heading"><h2>Make it your own</h2><span>Choose a business</span></div>
+          <div className="business-grid">{businessTypes.map(type=><a key={type} href="#contact" onClick={()=>enquiry("Rental enquiry",type)}><span><FiCheck/>{type}</span><FiChevronRight/></a>)}</div>
         </section>
-        <section className="section contact-section" id="contact" aria-labelledby="contact-title">
+        <section id="gallery" hidden={currentTab!=="gallery"} className="app-panel">
+          <div className="large-title"><span className="section-kicker">ORIGINAL PHOTOGRAPHS</span><h1>Photos<span>.</span></h1><p>Explore five actual views of the property.</p></div>
+          <div className="gallery-grid">{images.map((photo,i)=><button key={photo.src} className={"gallery-card "+(i===0?"gallery-main":"")} onClick={e=>showPhoto(i,e.currentTarget)} aria-label={"View "+photo.title}><span className="gallery-image"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:780px) 50vw,33vw"/></span><span className="gallery-info"><span><strong>{photo.title}</strong><small>{photo.detail}</small></span><FiMaximize2/></span></button>)}</div>
+          <p className="footnote">Actual property photographs. Images do not indicate current unit availability.</p>
+        </section>
+        <section id="location" hidden={currentTab!=="location"} className="app-panel">
+          <div className="large-title"><span className="section-kicker">NH-527B · RAHIKA</span><h1>Location<span>.</span></h1><p>Your next business address.</p></div>
+          <div className="map-grid"><div className="map-panel">{currentTab==="location"&&<iframe src={MAP} title="Map of Basauli Chowk" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>}<div className="map-overlay"><span className="icon-tile blue"><FiMapPin/></span><span><strong>Basauli Chowk</strong><small>Rahika · Madhubani Road</small></span><a href={DIRECTIONS} aria-label="Directions on Google Maps" target="_blank" rel="noopener noreferrer"><FiArrowUpRight/></a></div></div><div className="card map-details"><div className="card-heading"><span className="icon-tile blue"><FiMap/></span><div><h3>Nearby places</h3><small>Approximate distances</small></div></div>{destinations.map(({place,km,note,icon:Icon},i)=><button className="destination-row" key={place} aria-pressed={activeDestination===i} onClick={()=>setActiveDestination(i)}><span className="icon-tile small"><Icon/></span><span><strong>{place}</strong><small>{note}</small></span><b>{km} km</b></button>)}<p className="destination-note">About {destinations[activeDestination].km} km to {destinations[activeDestination].place}. Confirm actual route before travel.</p><a className="primary-action" href={DIRECTIONS} target="_blank" rel="noopener noreferrer">Get directions <FiArrowUpRight/></a></div></div>
+          <p className="footnote">{ADDRESS}. Approximate distances supplied by the owner, not measured routes. <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AS14_HphCp3.pdf?source=lsapps#page=3" target="_blank" rel="noopener noreferrer">NH-527B corridor information</a>.</p>
+        </section>
+        <section id="contact" hidden={currentTab!=="contact"} className="app-panel">
+          <div className="large-title"><span className="section-kicker">DIRECT OWNER CONTACT</span><h1>Connect<span>.</span></h1><p>Let's find the right space for your business.</p></div>
+          <div className="contact-section" aria-labelledby="contact-title">
           <div className="wrap contact-grid">
             <div className="contact-copy">
               <span className="glass-eyebrow">Get in touch</span>
@@ -270,20 +266,17 @@ export default function Home() {
               <small className="privacy-note">Your details are used to prepare your message. This website does not store your enquiry.</small>
             </form>
           </div>
+        </div>
         </section>
+        <footer className="app-footer"><span>© {new Date().getFullYear()} Jha Ji Commercial Properties</span><span>Rahika, Madhubani · Bihar</span></footer>
       </main>
-      <footer className="footer">
-        <div className="wrap footer-grid"><div><Brand light /><p>Commercial properties for rent in Rahika, Madhubani, Bihar.</p></div><div><h3>Explore</h3>{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><h3>Contact</h3><a href={PHONE}>+91 94316 36417</a><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp <FiArrowUpRight /></a><p>{ADDRESS}</p></div></div>
-        <div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Jha Ji Commercial Properties.</span><span>Original property photographs · Madhubani, Bihar</span></div>
-      </footer>
-      <nav className="deep-dock" aria-label="Property navigation" style={{"--active-tab": Math.max(0,glassTabs.findIndex(t=>t.id===currentTab))} as React.CSSProperties}>
-        <span className="deep-dock-lens" aria-hidden="true"/>
-        {glassTabs.map(({id,label,icon:Icon})=><a key={id} href={"#"+id} aria-current={currentTab===id?"location":undefined} onClick={()=>setCurrentTab(id)}><Icon aria-hidden="true"/><span>{label}</span></a>)}
-      </nav>
-      <dialog ref={sheetRef} className="deep-action-sheet" aria-labelledby="sheet-title" onClick={e=>{if(e.target===e.currentTarget) sheetRef.current?.close();}}>
-        <div className="deep-action-sheet-inner">
-          <span className="deep-grabber" aria-hidden="true"/>
-          <button type="button" className="deep-sheet-close" aria-label="Close visit options" onClick={()=>sheetRef.current?.close()}><FiX/></button>
+      <nav className="native-dock" aria-label="Property navigation" style={{"--active-tab":Math.max(0,glassTabs.findIndex(t=>t.id===currentTab))} as React.CSSProperties}><span className="dock-lens" aria-hidden="true"/>{glassTabs.map(({id,label,icon:Icon})=><a key={id} href={"#"+id} aria-current={currentTab===id?"page":undefined}><Icon aria-hidden="true"/><span>{label}</span></a>)}</nav>
+      {notice&&<div className="toast" role="status"><FiCheck/>{notice}</div>}
+      <dialog ref={appearanceRef} className="appearance-sheet native-sheet" aria-labelledby="appearance-title" onClick={e=>{if(e.target===e.currentTarget)appearanceRef.current?.close()}}><div className="sheet-inner"><span className="sheet-grabber"/><button className="sheet-close" aria-label="Close appearance settings" onClick={()=>appearanceRef.current?.close()}><FiX/></button><div className="icon-tile blue"><FiSettings/></div><h2 id="appearance-title">Appearance</h2><p>Choose how the property website looks on this device.</p><div className="appearance-options">{appearanceOptions.map(({id,name,icon:Icon})=><button key={id} type="button" aria-pressed={appearance===id} onClick={()=>selectAppearance(id)}><div className={"theme-preview "+id}><span/><span/><i/></div><Icon/><strong>{name}</strong><span className="radio-mark">{appearance===id&&<FiCheck/>}</span></button>)}</div><button className="primary-action done" onClick={()=>appearanceRef.current?.close()}>Done</button></div></dialog>
+      <dialog ref={sheetRef} className="deep-action-sheet native-sheet" aria-labelledby="sheet-title" onClick={e=>{if(e.target===e.currentTarget) sheetRef.current?.close();}}>
+        <div className="sheet-inner">
+          <span className="sheet-grabber" aria-hidden="true"/>
+          <button type="button" className="sheet-close" aria-label="Close visit options" onClick={()=>sheetRef.current?.close()}><FiX/></button>
           <div className="deep-sheet-icon"><FiCalendar/></div>
           <h2 id="sheet-title">Let’s find your space.</h2>
           <p>Choose how you’d like to connect with the property owner.</p>
@@ -297,9 +290,10 @@ export default function Home() {
       </dialog>
       <dialog ref={galleryDialog} className="photo-dialog" aria-label="Property image gallery" onClick={e => {if(e.target === e.currentTarget) closeGallery();}} onKeyDown={e => {if(e.key==="ArrowLeft")changePhoto(-1); if(e.key==="ArrowRight")changePhoto(1);}}>
         <div className="dialog-top"><span>Property photographs · {activePhoto + 1} / {images.length}</span><button aria-label="Close gallery" onClick={closeGallery}><FiX /></button></div>
-        <div className="dialog-image"><Image src={images[activePhoto].src} alt={images[activePhoto].alt} fill sizes="90vw" style={{objectFit:"contain"}} /></div>
+        <div className="dialog-image" onTouchStart={e=>touchStart.current=e.touches[0].clientX} onTouchEnd={e=>swipe(e,changePhoto)}><Image src={images[activePhoto].src} alt={images[activePhoto].alt} fill sizes="90vw" style={{objectFit:"contain"}} /></div>
         <div className="dialog-bottom"><button aria-label="Previous photo" onClick={() => changePhoto(-1)}><FiArrowLeft /></button><div aria-live="polite"><strong>{images[activePhoto].title}</strong><span>{images[activePhoto].detail}</span></div><button aria-label="Next photo" onClick={() => changePhoto(1)}><FiArrowRight /></button></div>
       </dialog>
+
     </div>
   );
 }
